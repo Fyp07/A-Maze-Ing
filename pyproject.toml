@@ -1,0 +1,20 @@
+[project]
+name = "a-maze-ing"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Fyp07", email = "felyppe9253@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.14.4",
+    "typing>=3.10.0.0",
+]
+
+[project.scripts]
+a-maze-ing = "a_maze_ing:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
