@@ -1,3 +1,7 @@
+from typing import Any, Callable
+from pathlib import Path
+from maze_config import MazeConfig
+
 
 KEYS: list[str] = [
     "WIDTH",
@@ -77,26 +81,73 @@ def parse_cordinates(value: str, key: str) -> tuple[int, int]:
     return coordinates
 
 
-def check_config(config: str):
+def parse_output_file(file: str, key: str) -> str:
+
+    path = Path(file)
+
+    if path.is_dir():
+        raise ValueError(f"'{key}' must be a file, "
+                         f"not a directory. Got: '{file}'")
+
+    exist: Path = path.parent
+
+    if not exist:
+        raise ValueError(f"'{key}' does not exist. Got: '{file}'")
+
+    return file
+
+
+def parse_perfect(value: str, key: str) -> bool:
+
+    if value.upper() == "TRUE":
+        return True
+
+    if value.upper() == "False":
+        return False
+
+    raise ValueError(f"{key} must be True or False. Got: {value}")
+
+
+def check_config(config: str) -> MazeConfig:
     with open(config, "r") as file:
+
+        raw: dict[str, str] = {}
         info: str = file.read()
+
         for line in info.splitlines():
             if line.startswith("#") or line.startswith("\n"):
                 continue
-            splited_line: list[str] = line.split("=", 1)
-            if len(splited_line) != 2:
-                raise ValueError("Error")
-            if not splited_line[0]:
-                raise ValueError("Error")
-            ...
+
+            try:
+                key, value = line.split("=", 1)
+                key: str = key.strip().upper()
+                value: str = value.strip()
+                raw[key] = value
+            except ValueError:
+                print("Error")
+
+        for key in KEYS:
+            if key not in raw:
+                raise ValueError(f"Missing: '{key}'")
+
+        configuration: dict[str, Any] = {}
+
+        for key, value in raw.items():
+            try:
+                parser: Callable[[str, str], Any] = checker[key]
+                configuration[key.lower()] = parser(value, key)
+            except ValueError as e:
+                raise ValueError(str(e)) from e
+
+        return MazeConfig(**configuration)
 
 
-def main() -> None:
-    try:
-        parse_cordinates("1, 2, 3", "EXIT")
-    except ValueError as e:
-        print(e)
+checker: dict[str, Callable[[str, str], Any]] = {
+    "WIDTH": parse_dimension,
+    "HEIGHT": parse_dimension,
+    "ENTRY": parse_cordinates,
+    "EXIT": parse_cordinates,
+    "OUTPUT_FILE": parse_output_file,
+    "PERFECT": parse_perfect,
+}
 
-
-if __name__ == "__main__":
-    main()
