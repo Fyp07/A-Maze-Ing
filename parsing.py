@@ -31,14 +31,14 @@ def parse_dimension(value: str, key: str) -> int:
     """
 
     try:
-        width = int(value)
+        dimension = int(value)
     except ValueError as e:
         raise ValueError(f"'{key}' must be an integer. Got: '{value}'") from e
 
-    if width <= 0:
-        raise ValueError(f"'{key}' must be greater than 0. Got: '{width}'")
+    if dimension <= 0:
+        raise ValueError(f"'{key}' must be greater than 0. Got: '{dimension}'")
 
-    return width
+    return dimension
 
 
 def parse_cordinates(value: str, key: str) -> tuple[int, int]:
@@ -150,4 +150,3 @@ checker: dict[str, Callable[[str, str], Any]] = {
     "OUTPUT_FILE": parse_output_file,
     "PERFECT": parse_perfect,
 }
-
