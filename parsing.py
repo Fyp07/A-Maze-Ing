@@ -102,7 +102,7 @@ def parse_perfect(value: str, key: str) -> bool:
     if value.upper() == "TRUE":
         return True
 
-    if value.upper() == "False":
+    if value.upper() == "FALSE":
         return False
 
     raise ValueError(f"{key} must be True or False. Got: {value}")
