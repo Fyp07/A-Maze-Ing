@@ -16,3 +16,6 @@ class MazeGenerator(BaseModel):
     
     def teste():
         ...
+
+    def teste2():
+        ...
