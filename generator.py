@@ -13,9 +13,4 @@ class MazeGenerator(BaseModel):
     def generate_grid(x):
         for _ in range(0, x):
             pass
-    
-    def teste():
-        ...
 
-    def teste2():
-        ...
