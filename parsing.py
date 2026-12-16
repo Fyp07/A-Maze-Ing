@@ -102,7 +102,7 @@ def parse_perfect(value: str, key: str) -> bool:
     if value.upper() == "TRUE":
         return True
 
-    if value.upper() == "False":
+    if value.upper() == "FALSE":
         return False
 
     raise ValueError(f"{key} must be True or False. Got: {value}")
@@ -124,11 +124,11 @@ def check_config(config: str) -> MazeConfig:
                 value: str = value.strip()
                 raw[key] = value
             except ValueError:
-                print("Error")
+                print(f"Wrong format! Expected: 'X=Y'. Got: {line}")
 
         for key in KEYS:
             if key not in raw:
-                raise ValueError(f"Missing: '{key}'")
+                raise KeyError(f"Missing: '{key}'")
 
         configuration: dict[str, Any] = {}
 

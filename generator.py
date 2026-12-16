@@ -9,7 +9,3 @@ class MazeGenerator(BaseModel):
     exit: int
     output_file: str
     perfect: bool
-
-    def generate_grid(x):
-        for _ in range(0, x):
-            pass

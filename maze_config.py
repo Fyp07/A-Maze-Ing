@@ -34,6 +34,8 @@ class MazeConfig(BaseModel):
                      pattern: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
         if width < 9 or height < 7:
+            print("'42' pattern omitted: grid is smaller than 9x7."
+                  f"Got {width}x{height}.")
             return []
 
         corner_x: int = (width - 7) // 2
