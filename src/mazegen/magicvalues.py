@@ -9,6 +9,7 @@ class MagicValues(Enum):
     WEST = 0b0001
     CLOSED = 0b1111
 
+
 OPPOSITE: dict[int, int] = {
     MagicValues.NORTH.value: MagicValues.SOUTH.value,
     MagicValues.EAST.value: MagicValues.WEST.value,

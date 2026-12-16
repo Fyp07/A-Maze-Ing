@@ -1,6 +1,6 @@
 from typing import Any, Callable
 from pathlib import Path
-from maze_config import MazeConfig
+from src.mazegen.maze_config import MazeConfig
 
 
 KEYS: list[str] = [
