@@ -1,6 +1,6 @@
 from typing import Any, Callable
 from pathlib import Path
-from maze_config import MazeConfig
+from src.mazegen.maze_config import MazeConfig
 
 
 KEYS: list[str] = [
@@ -124,11 +124,11 @@ def check_config(config: str) -> MazeConfig:
                 value: str = value.strip()
                 raw[key] = value
             except ValueError:
-                print("Error")
+                print(f"Wrong format! Expected: 'X=Y'. Got: {line}")
 
         for key in KEYS:
             if key not in raw:
-                raise ValueError(f"Missing: '{key}'")
+                raise KeyError(f"Missing: '{key}'")
 
         configuration: dict[str, Any] = {}
 

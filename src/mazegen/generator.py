@@ -1,5 +1,5 @@
-from magicvalues import MagicValues, OPPOSITE
-from maze_config import MazeConfig
+from .magicvalues import MagicValues, OPPOSITE
+from .maze_config import MazeConfig
 import random
 
 

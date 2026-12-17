@@ -29,3 +29,20 @@ class MazeConfig(BaseModel):
                              f"Got (X={exit_x},Y={exit_y}).")
 
         return self
+
+    def get_42_cells(self, width: int, height: int,
+                     pattern: list[tuple[int, int]]) -> list[tuple[int, int]]:
+
+        if width < 9 or height < 7:
+            print("'42' pattern omitted: grid is smaller than 9x7."
+                  f"Got {width}x{height}.")
+            return []
+
+        corner_x: int = (width - 7) // 2
+        corner_y: int = (height - 5) // 2
+
+        cells = []
+        for x, y in pattern:
+            cells.append((x + corner_x, y + corner_y))
+
+        return cells
